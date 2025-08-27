@@ -1,0 +1,216 @@
+-- Services
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "KercHubGui"
+screenGui.Parent = playerGui
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 300)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -150)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.Visible = false
+mainFrame.Parent = screenGui
+
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 12)
+frameCorner.Parent = mainFrame
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Text = "KERC HUB By Kerc912"
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.Parent = mainFrame
+
+-- Open Button
+local openButton = Instance.new("TextButton")
+openButton.Size = UDim2.new(0, 120, 0, 40)
+openButton.Position = UDim2.new(0, 20, 0, 20)
+openButton.Text = "Open KERC HUB"
+openButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+openButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+openButton.Font = Enum.Font.GothamBold
+openButton.Parent = screenGui
+
+local openCorner = Instance.new("UICorner")
+openCorner.CornerRadius = UDim.new(0, 8)
+openCorner.Parent = openButton
+
+openButton.MouseButton1Click:Connect(function()
+    mainFrame.Visible = true
+    mainFrame.Size = UDim2.new(0, 0, 0, 0)
+    TweenService:Create(mainFrame, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 400, 0, 300)}):Play()
+end)
+
+-- Close Button X
+local closeButton = Instance.new("TextButton")
+closeButton.Size = UDim2.new(0, 30, 0, 30)
+closeButton.Position = UDim2.new(1, -35, 0, 5)
+closeButton.Text = "X"
+closeButton.BackgroundColor3 = Color3.fromRGB(150, 50, 50)
+closeButton.TextColor3 = Color3.fromRGB(255,255,255)
+closeButton.Font = Enum.Font.GothamBold
+closeButton.Parent = mainFrame
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = closeButton
+
+closeButton.MouseButton1Click:Connect(function()
+    TweenService:Create(mainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Size = UDim2.new(0, 0, 0, 0)}):Play()
+    task.wait(0.3)
+    mainFrame.Visible = false
+end)
+
+-- Tabs
+local tabFrame = Instance.new("Frame")
+tabFrame.Size = UDim2.new(1, 0, 0, 35)
+tabFrame.Position = UDim2.new(0, 0, 0, 50)
+tabFrame.BackgroundTransparency = 1
+tabFrame.Parent = mainFrame
+
+local function createTab(name, position, color)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(0, 120, 1, 0)
+    button.Position = UDim2.new(0, position, 0, 0)
+    button.Text = name
+    button.BackgroundColor3 = color
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.Font = Enum.Font.GothamBold
+    button.Parent = tabFrame
+
+    local tabCorner = Instance.new("UICorner")
+    tabCorner.CornerRadius = UDim.new(0, 8)
+    tabCorner.Parent = button
+
+    return button
+end
+
+local serverTab = createTab("Server", 0, Color3.fromRGB(50,150,255))
+local executorTab = createTab("Executor", 130, Color3.fromRGB(120,255,100))
+local scriptsTab = createTab("Scripts", 260, Color3.fromRGB(255,150,50))
+
+-- ScrollingFrame
+local scrollFrame = Instance.new("ScrollingFrame")
+scrollFrame.Size = UDim2.new(1, -20, 1, -90)
+scrollFrame.Position = UDim2.new(0, 10, 0, 85)
+scrollFrame.BackgroundTransparency = 1
+scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollFrame.ScrollBarThickness = 6
+scrollFrame.Parent = mainFrame
+
+local uiListLayout = Instance.new("UIListLayout")
+uiListLayout.Padding = UDim.new(0,5)
+uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+uiListLayout.Parent = scrollFrame
+
+-- Button creation
+local function createFunctionButton(name, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -10, 0, 40)
+    btn.Text = name
+    btn.BackgroundColor3 = Color3.fromRGB(70,70,70)
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.Gotham
+    btn.Parent = scrollFrame
+
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 8)
+    btnCorner.Parent = btn
+
+    btn.MouseButton1Click:Connect(callback)
+end
+
+-- Server functions
+local serverFunctions = {
+    {Name="Disco", Func=function()
+        for i=1,10 do
+            local part = Instance.new("Part", workspace)
+            part.Anchored = true
+            part.Size = Vector3.new(5,5,5)
+            part.Position = Vector3.new(math.random(-50,50),10,math.random(-50,50))
+            part.BrickColor = BrickColor.Random()
+            task.wait(0.2)
+            part:Destroy()
+        end
+    end},
+    {Name="Minigun", Func=function() print("Minigun activated") end},
+    {Name="Speed", Func=function() player.Character.Humanoid.WalkSpeed = 100 end},
+    {Name="R6", Func=function() print("R6 activated") end},
+    {Name="Keyboard", Func=function() loadstring(game:HttpGet("https://raw.githubusercontent.com/advxzivhsjjdhxhsidifvsh/mobkeyboard/main/main.txt"))() end},
+    {Name="BTOOLS", Func=function() loadstring(game:GetObjects("rbxassetid://6695644299")[1].Source)() end},
+    {Name="Tornado", Func=function() print("Tornado executed") end},
+    {Name="Tool Stealer", Func=function()
+        for _,v in pairs(game.Players:GetPlayers()) do
+            if v.Backpack then
+                for _,tool in pairs(v.Backpack:GetChildren()) do
+                    tool:Clone().Parent = player.Backpack
+                end
+            end
+        end
+    end},
+    {Name="CRASHER", Func=function() task.wait(5) player:Kick("CRASHER triggered") end},
+    {Name="Kill All", Func=function()
+        for _,v in pairs(game.Players:GetPlayers()) do
+            if v ~= player and v.Character then
+                v.Character:BreakJoints()
+            end
+        end
+    end},
+    {Name="Fling All", Func=function() print("Fling All executed") end},
+    {Name="Steve", Func=function() loadstring(game:HttpGet("https://raw.githubusercontent.com/Test4267/steve/refs/heads/main/rare"))() end},
+    {Name="Map BackRoom", Func=function()
+        if workspace:FindFirstChild("Baseplate") then workspace.Baseplate:Destroy() end
+        local part = Instance.new("Part", workspace)
+        part.Size = Vector3.new(500,1,500)
+        part.Anchored = true
+        part.Position = Vector3.new(0,0,0)
+        part.BrickColor = BrickColor.new("Really black")
+    end},
+}
+
+-- Scripts
+local scriptsFunctions = {
+    {Name="Infinite Yield", Func=function() loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))() end},
+    {Name="Ghost Hub", Func=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-GhostHub-Universal-Games-25151"))() end},
+}
+
+-- Executor
+local executorFunctions = {
+    {Name="SheledoniSpawn", Func=function() loadstring(game:HttpGet("https://pastebin.com/raw/Z4yfVEP4"))() end},
+    {Name="Fly GUI V3", Func=function() loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))() end},
+    {Name="C00lgUi", Func=function() loadstring(game:GetObjects("rbxassetid://11801763945")[1].Source)() end},
+    {Name="Invisible", Func=function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Invisible-FE-19153"))() end},
+}
+
+-- Category
+local currentCategory = "Server"
+local function showCategory(category)
+    scrollFrame:ClearAllChildren()
+    uiListLayout.Parent = scrollFrame
+    local funcs = {}
+    if category=="Server" then funcs=serverFunctions
+    elseif category=="Scripts" then funcs=scriptsFunctions
+    elseif category=="Executor" then funcs=executorFunctions
+    end
+    for _,v in ipairs(funcs) do
+        createFunctionButton(v.Name, v.Func)
+    end
+end
+
+-- Tabs
+serverTab.MouseButton1Click:Connect(function() currentCategory="Server" showCategory(currentCategory) end)
+scriptsTab.MouseButton1Click:Connect(function() currentCategory="Scripts" showCategory(currentCategory) end)
+executorTab.MouseButton1Click:Connect(function() currentCategory="Executor" showCategory(currentCategory) end)
+
+-- Initialize
+showCategory(currentCategory)
